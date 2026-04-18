@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Add Item – Smart Shelf</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .auth { max-width:520px; padding:28px; border-radius:14px; box-shadow:0 8px 30px rgba(16,24,40,0.06); transform:translateY(6px); animation:fadeUp .36s ease both; }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+    .form .field { margin-top:12px; display:flex; flex-direction:column; gap:8px; }
+    .btn.primary { position:relative; display:inline-flex; align-items:center; justify-content:center; gap:8px; }
+    .spinner { width:16px;height:16px;border:2px solid rgba(255,255,255,0.18);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;display:inline-block;vertical-align:middle;opacity:0;transform:scale(.9); }
+    .btn.loading .spinner { opacity:1; transform:scale(1); margin-right:6px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <header class="topbar" role="banner" style="
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem 3rem;
+  background: var(--panel);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+">
+  <div class="brand" style="
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  ">
+    <img src="logo.png"
+         alt="Smart Shelf logo"
+         style="
+           height: 196px;
+           width: auto;
+           filter: drop-shadow(0 4px 12px rgba(0,0,0,0.25));
+         "
+         onerror="this.style.display='none'">
+    <span style="
+      font-size: 4rem;
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: -1px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    ">Smart Shelf</span>
+  </div>
+
+  <nav class="nav" aria-label="Primary">
+    <a href="dashboard.html"
+       class="btn"
+       aria-label="Back to dashboard"
+       style="
+         font-size: 1.3rem;
+         font-weight: 700;
+         color: var(--green);
+         background: transparent;
+         border: 2px solid var(--green);
+         border-radius: 10px;
+         padding: 0.6rem 1.4rem;
+         transition: all 0.25s ease;
+       "
+       onmouseover="this.style.background='var(--green)'; this.style.color='white';"
+       onmouseout="this.style.background='transparent'; this.style.color='var(--green)';">
+       ← Back
+    </a>
+  </nav>
+</header>
+
+
+  <main class="card auth" role="main" aria-labelledby="pageTitle">
+    <h1 id="pageTitle" style="margin:0 0 6px">Add Grocery Item</h1>
+    <p class="muted hint" id="formHint">Add an item and its expiry to keep stock updated. Expiry date uses local date format.</p>
+
+    <form id="addForm" class="form" novalidate aria-describedby="formHint">
+      <div class="field">
+        <label for="itemName">Item name</label>
+        <input id="itemName" name="name" type="text" inputmode="text" required autocomplete="off" placeholder="e.g. Milk, Eggs, Spinach" aria-required="true" />
+      </div>
+
+      <div class="row-between">
+        <div class="field" style="flex:1;">
+        <label for="qty">Quantity</label>
+        <input id="qty" name="quantity" type="text" placeholder="e.g. 1 kg, 2 packs" required aria-required="true" />
+      </div>
+
+
+        <div class="field" style="flex:1;">
+          <label for="expiry">Expiry date</label>
+          <input id="expiry" name="expiry" type="date" required aria-required="true" />
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <button class="btn primary" id="submitBtn" type="submit" aria-live="polite">
+          <span class="spinner" role="img" aria-hidden="true"></span>
+          <span class="btn-label">Add Item</span>
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <div id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- load order: supabase sdk, utils, theme, auth, add-item -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="utils.js"></script>
+  <script src="theme.js"></script>
+  <script src="auth.js"></script>
+  <script src="add-item.js"></script>
+
+  <script>
+    // ensure protected and mount
+    Auth.guardProtected();
+    // AddItem.mount will be called inside add-item.js if implemented; otherwise it's safe
+  </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Sign Up – Smart Shelf</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body { background: var(--panel); display:flex; align-items:center; justify-content:center; min-height:100vh; }
+    .auth { width:100%; max-width:440px; background:#fff; padding:2rem; border-radius:12px; box-shadow:0 8px 28px rgba(16,24,40,.06); }
+    form { display:flex; flex-direction:column; gap:12px; }
+    .spinner-inline { width:16px;height:16px;border:2px solid rgba(255,255,255,0.2);border-top:2px solid #fff;border-radius:50%;animation:spin .8s linear infinite;display:none;margin-right:8px; }
+  </style>
+</head>
+<body>
+  <main class="auth card">
+    <div class="logo" style="text-align:center;">
+      <img src="logo.png" alt="Smart Shelf Logo" style="height:40px" onerror="this.style.display='none'"/>
+      <h1>Create an Account</h1>
+      <p class="muted">Join Smart Shelf today</p>
+    </div>
+
+    <form id="signupForm" novalidate>
+      <div>
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com" required />
+      </div>
+
+      <div>
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Create a password" required />
+      </div>
+
+      <div>
+        <label for="confirm">Confirm Password</label>
+        <input type="password" id="confirm" placeholder="Confirm password" required />
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;margin-top:6px;">
+        <button type="submit" class="btn primary" id="signupBtn">
+          <span class="spinner-inline" id="signupSpinner" aria-hidden="true"></span>
+          <span class="btn-label" id="signupLabel">Sign Up</span>
+        </button>
+        <button type="button" id="themeToggle" class="btn outline" aria-label="Toggle theme">Theme</button>
+      </div>
+    </form>
+
+    <p class="footer-text" style="margin-top:14px;">
+      Already have an account? <a href="index.html">Log in</a>
+    </p>
+  </main>
+
+  <!-- LOAD ORDER: Supabase SDK, utils, theme, auth, page logic -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="utils.js"></script>
+  <script src="theme.js"></script>
+  <script src="auth.js"></script>
+
+  <script>
+    const form = document.getElementById('signupForm');
+    const btn = document.getElementById('signupBtn');
+    const spinner = document.getElementById('signupSpinner');
+    const label = document.getElementById('signupLabel');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirm = document.getElementById('confirm').value;
+
+      if (!email || !password || !confirm) {
+        Toast.show('Please fill all fields.', 'warn');
+        return;
+      }
+      if (password !== confirm) {
+        Toast.show('Passwords do not match.', 'warn');
+        return;
+      }
+
+      btn.disabled = true;
+      spinner.style.display = 'inline-block';
+      label.textContent = 'Creating...';
+
+      const { error, data } = await Auth.signup(email, password);
+
+      if (error) {
+        btn.disabled = false;
+        spinner.style.display = 'none';
+        label.textContent = 'Sign Up';
+        return;
+      }
+
+      // success
+      setTimeout(() => {
+        Toast.show('Signup successful — redirecting to login...', 'success');
+        window.location.href = 'index.html';
+      }, 500);
+    });
+  </script>
+</body>
+</html>

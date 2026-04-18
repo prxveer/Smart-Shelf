@@ -1,0 +1,405 @@
+/* 1. Root Variables (Design Tokens) */
+:root {
+  /* Colors */
+  --ink: #0E1320;
+  --green: #2E7D32;
+  --green-dark: #256428;
+  --mint: #77C087;
+  --panel: #F6F7FB;
+  --border: #E2E5EA;
+  --muted: #6B7280;
+  --danger: #B00020;
+  --warn: #B35A00;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 6px 20px rgba(0, 0, 0, 0.12);
+
+  /* Radius */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+
+  /* Spacing Scale */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* Typography */
+  --font: 'Inter', 'Segoe UI', Roboto, sans-serif;
+  --fs-sm: 0.85rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.6rem;
+  --fw-normal: 400;
+  --fw-bold: 700;
+
+  /* Animation */
+  --dur-fast: 0.15s;
+  --dur-mid: 0.3s;
+  --easing: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 2. Global Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font);
+  background: var(--panel);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 3. Typography */
+h1, h2, h3, h4 {
+  font-weight: var(--fw-bold);
+  color: var(--ink);
+}
+
+p, label, span, a, input, button {
+  font-size: var(--fs-base);
+  color: var(--ink);
+}
+
+.muted { color: var(--muted); }
+
+/* 4. Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 600;
+  border-radius: var(--r-md);
+  padding: 0.6rem 1.1rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all var(--dur-fast) var(--easing);
+  text-decoration: none;
+}
+
+.btn.primary {
+  background: var(--green);
+  color: #fff;
+  border: none;
+  box-shadow: var(--shadow-sm);
+}
+.btn.primary:hover {
+  background: var(--green-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+.btn.outline {
+  background: transparent;
+  border: 1px solid var(--border);
+}
+.btn.outline:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+/* 5. Form Elements */
+input, select, textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: #fff;
+  transition: all var(--dur-fast) var(--easing);
+  font-size: var(--fs-base);
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+  outline: none;
+}
+
+/* 6. Cards & Layout Blocks */
+.card {
+  background: #fff;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-lg);
+}
+
+.auth {
+  width: 100%;
+  max-width: 460px;
+  margin: 4rem auto;
+}
+
+/* 7. Toasts / Feedback */
+.toast {
+  background: #fff;
+  border-left: 4px solid var(--green);
+  padding: var(--space-md);
+  margin-top: var(--space-sm);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
+  animation: fadeIn var(--dur-mid) var(--easing);
+}
+.toast.error { border-left-color: var(--danger); }
+.toast.warn { border-left-color: var(--warn); }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 8. Responsive Utilities */
+@media (max-width: 600px) {
+  .btn { padding: 0.55rem 0.9rem; }
+  .auth { padding: var(--space-md); }
+  main.dashboard { padding: var(--space-md); }
+}
+
+/* 9. Scrollbar refinement */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-thumb { background: #ccc; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #aaa; }
+
+.status {
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 2px 8px;
+  font-size: 0.85rem;
+}
+
+.status.good {
+  color: #2e7d32;
+  background: #e8f5e9;
+}
+
+.status.warning {
+  color: #f9a825;
+  background: #fff8e1;
+}
+
+.status.expired {
+  color: #d32f2f;
+  background: #ffebee;
+}
+
+.status.unknown {
+  color: #757575;
+  background: #f5f5f5;
+}
+
+/* === Dark Mode Overrides ===
+:root[data-theme="dark"] {
+  --panel: #0e1320;
+  --ink: #f6f7fb;
+  --border: #333;
+  --muted: #aaa;
+  --green: #77c087;
+
+  background-color: var(--panel);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] body {
+  background: var(--panel);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .item-card {
+  background: #1c1f2b;
+  box-shadow: 0 2px 12px rgba(255,255,255,0.05);
+}
+
+:root[data-theme="dark"] .topbar {
+  background: #161925;
+  box-shadow: 0 2px 10px rgba(255,255,255,0.08);
+}
+
+:root[data-theme="dark"] .btn {
+  background: #2a2e3d;
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .btn.primary {
+  background: var(--green);
+  color: #0e1320;
+}
+
+:root[data-theme="dark"] input, 
+:root[data-theme="dark"] textarea, 
+:root[data-theme="dark"] select {
+  background: #1f2430;
+  color: var(--ink);
+  border-color: #444;
+}
+
+/* === Dark Mode Overrides === 
+:root[data-theme="dark"] {
+  --panel: #0e1320;
+  --ink: #f6f7fb;
+  --border: #333;
+  --muted: #aaa;
+  --green: #77c087;
+  background-color: var(--panel);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] body {
+  background: var(--panel);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .item-card {
+  background: #1c1f2b;
+  box-shadow: 0 2px 12px rgba(255,255,255,0.05);
+}
+
+:root[data-theme="dark"] .topbar {
+  background: #161925;
+  box-shadow: 0 2px 10px rgba(255,255,255,0.08);
+}
+
+:root[data-theme="dark"] .btn {
+  background: #2a2e3d;
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .btn.primary {
+  background: var(--green);
+  color: #0e1320;
+}
+
+:root[data-theme="dark"] input, 
+:root[data-theme="dark"] textarea, 
+:root[data-theme="dark"] select {
+  background: #1f2430;
+  color: var(--ink);
+  border-color: #444;
+} */
+/* === DARK MODE (Fixed Contrast) === */
+:root[data-theme="dark"] {
+  --panel: #0e1320;         /* page background */
+  --ink: #fdfdfd;           /* main text color (brighter) */
+  --border: #444;           /* subtle borders */
+  --muted: #ccc;            /* secondary text */
+  --green: #77c087;         /* accent */
+  --card-bg: #1b1f2b;       /* cards, nav, and form fields */
+  --card-shadow: rgba(0, 0, 0, 0.6);
+}
+
+:root[data-theme="dark"] body {
+  background: var(--panel);
+  color: var(--ink);
+}
+
+/* Top navigation bar */
+:root[data-theme="dark"] .topbar {
+  background: var(--card-bg);
+  box-shadow: 0 2px 8px var(--card-shadow);
+  color: var(--ink);
+}
+
+/* Card and item containers */
+:root[data-theme="dark"] .item-card,
+:root[data-theme="dark"] .auth,
+:root[data-theme="dark"] .card {
+  background: var(--card-bg);
+  color: var(--ink);
+  box-shadow: 0 2px 12px rgba(255,255,255,0.06);
+}
+
+/* Buttons */
+:root[data-theme="dark"] .btn {
+  background: #2e3347;
+  color: var(--ink);
+  border: 1px solid #555;
+}
+
+:root[data-theme="dark"] .btn:hover {
+  background: #3a405a;
+}
+
+:root[data-theme="dark"] .btn.primary {
+  background: var(--green);
+  color: #0e1320; /* readable text over green */
+  border: none;
+}
+
+:root[data-theme="dark"] .btn.outline {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid #666;
+}
+
+/* Inputs and forms */
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] select {
+  background: #1e2332;
+  color: var(--ink);
+  border: 1px solid #555;
+}
+
+:root[data-theme="dark"] input::placeholder {
+  color: #888;
+}
+
+/* Status text (Good, Warning, Expired) */
+:root[data-theme="dark"] .status.good {
+  background: rgba(46, 125, 50, 0.15);
+  color: #98e59b;
+}
+
+:root[data-theme="dark"] .status.warning {
+  background: rgba(255, 193, 7, 0.15);
+  color: #ffd95a;
+}
+
+:root[data-theme="dark"] .status.expired {
+  background: rgba(211, 47, 47, 0.15);
+  color: #ffaaaa;
+}
+
+/* Footer and secondary text */
+:root[data-theme="dark"] footer {
+  background: #1b1f2b;
+  color: var(--muted);
+  border-top: 1px solid #333;
+}
+
+:root[data-theme="dark"] label,
+:root[data-theme="dark"] p,
+:root[data-theme="dark"] h1,
+:root[data-theme="dark"] h2,
+:root[data-theme="dark"] h3,
+:root[data-theme="dark"] span {
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] * {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Larger Smart Shelf logo on login & dashboard */
+.brand img {
+  height: 112px;
+}
+
+.auth img[alt="Smart Shelf logo"] {
+  height: 192px;
+  margin-bottom: 16px;
+}
+
+.brand h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0;
+}
+
